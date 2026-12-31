@@ -1,19 +1,68 @@
 # Ghost Word Game in R
 
-This repository contains an interactive implementation of the classic **Ghost Word Game** using R. The game is designed for two players who take turns adding letters to form a word. The goal is to avoid completing a valid word with more than 3 letters, or creating a fragment that cannot possibly form a word.  
-This problem is taken from the course offered in MIT - Introduction to Computer Science and Programming in MIT OCW. (The terms of use are in http: // ocw. mit. edu/ terms ).  
+A two-player version of the word game Ghost for the R console. Players take turns adding a letter to a shared fragment while trying not to be the one who finishes a word. It is written in base R and checks every move against a list of 83,667 words.
 
-## Features
-- **Interactive gameplay**: Two players take turns inputting a single alphabet.
-- **Input validation**: Ensures each input is a valid single alphabetic character.
-- **Dynamic word fragment**: Displays and updates the current word fragment after each turn.
-- **Winning and losing conditions**: The game ends when a valid word is formed (longer than 3 characters), or if no valid word can be formed from the current fragment.
-- **Scrabble dictionary**: Uses a preloaded word list from the **Scrabble dictionary** to validate the word fragments.
+The game is based on the Ghost problem from MIT OpenCourseWare's *Introduction to Computer Science and Programming* ([terms of use](https://ocw.mit.edu/terms)).
 
-## How to Play
-1. Player 1 inputs a letter.
-2. Player 2 adds another letter, forming a word fragment.
-3. The game continues until one player forms a complete word or creates a fragment that can't form a valid word.
+## Rules
 
-## Usage
-To run the game, simply clone the repository and execute the `ghost()` function in R.
+1. Players take turns adding one letter to the end of the fragment.
+2. You **lose** if your letter completes a word of more than three letters.
+3. You also **lose** if no word starts with the new fragment.
+
+Words of up to three letters are safe, so `CAT` continues while `CATS` ends the game.
+
+## Run it
+
+```bash
+git clone https://github.com/DTriveni/Ghost-Word-Game.git
+cd Ghost-Word-Game
+Rscript "Ghost word.R"
+```
+
+In RStudio, set the working directory to this folder, open `Ghost word.R` and click **Source**. Call `ghost()` to play again.
+
+## Example
+
+```text
+Welcome to Ghost!
+Player 1, enter a letter: g
+Current fragment: G
+
+Player 2, enter a letter: h
+Current fragment: GH
+
+...
+
+Player 1, enter a letter: t
+Current fragment: GHOST
+
+GHOST is a word. Player 1 loses and player 2 wins!
+```
+
+## Code guide
+
+| File | Contents |
+| --- | --- |
+| `Ghost word.R` | The game |
+| `words.txt` | The dictionary, one upper-case word per line |
+| `tests/test_ghost.R` | Automated tests |
+
+| Function | Purpose |
+| --- | --- |
+| `ghost()` | Runs one full game |
+| `load_words()` | Reads the dictionary |
+| `ask_letter()`, `is_letter()`, `read_input()` | Read and check a player's letter |
+| `judge_fragment()` | Decides whether the game continues |
+| `is_losing_word()`, `is_valid_prefix()` | Check the fragment against the dictionary |
+
+## Tests
+
+```bash
+Rscript -e 'install.packages("testthat")'   # once
+Rscript tests/test_ghost.R
+```
+
+## Author
+
+Triveni Dhamdhere · [Portfolio](https://dtriveni.github.io) · [GitHub](https://github.com/DTriveni)
